@@ -280,11 +280,11 @@ public class SafetyGateTests : IDisposable
     }
 
     private static void AssertOk(string response)
-        => Assert.True(JsonDocument.Parse(response).RootElement.GetProperty("ok").GetBoolean(), response);
+        => Assert.True(JsonElement.Parse(response).GetProperty("ok").GetBoolean(), response);
 
     private static void AssertRefused(string response, string code)
     {
-        var root = JsonDocument.Parse(response).RootElement;
+        var root = JsonElement.Parse(response);
         Assert.False(root.GetProperty("ok").GetBoolean(), response);
         Assert.Contains(code, response, StringComparison.Ordinal);
     }

@@ -88,7 +88,7 @@ public sealed class DispatchTools(CommandRegistry registry, SafetyGate gate, Eme
         {
             try
             {
-                args = JsonDocument.Parse(paramsJson).RootElement;
+                args = JsonElement.Parse(paramsJson);
             }
             catch (JsonException ex)
             {

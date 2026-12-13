@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- **Built with the .NET 11 SDK; the packages still target `net10.0`.** The rewrites its analyzers asked for change no behaviour: `JsonElement.Parse` instead of `JsonDocument.Parse(...).RootElement` in the MCP tool dispatcher (the parsed document is no longer left undisposed).
+
 ## [0.31.1] - 2026-12-10
 
 ### Dependencies

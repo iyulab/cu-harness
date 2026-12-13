@@ -7,7 +7,7 @@ namespace SystemHarness.Tests.Mcp;
 public class McpResponseTests
 {
     private static JsonElement Parse(string json) =>
-        JsonDocument.Parse(json).RootElement;
+        JsonElement.Parse(json);
 
     [Fact]
     public void Ok_ReturnsStructuredEnvelope()
